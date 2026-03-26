@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Government Job Guidance Portal — Find eligible government jobs based on your qualification, age, stream and category. SSC, Railway, Banking, UPSC, Defence jobs.">
+  <meta name="keywords" content="government jobs, sarkari naukri, SSC, Railway, Banking, UPSC, NDA, eligible jobs, exam preparation">
+  <title>Government Job Guidance Portal — Find Your Path</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-brand" onclick="navigateTo('home')">
+      <span>🇮🇳</span> GovJob Guide
+    </div>
+    <div class="nav-links">
+      <button class="nav-link active" data-page="home" onclick="navigateTo('home')">🏠 Home</button>
+      <button class="nav-link" data-page="results" onclick="navigateTo('results')">📊 Results</button>
+      <button class="nav-link" data-page="study" onclick="navigateTo('study')">📚 Study</button>
+    </div>
+  </nav>
+
+  <main class="main-content">
+
+    <!-- ===== HOME PAGE ===== -->
+    <section class="page active" id="page-home">
+      <div class="hero">
+        <div class="hero-badge">✨ India's Smartest Job Guidance System</div>
+        <h1>Find Your Perfect<br>Government Job</h1>
+        <p class="hero-subtitle">
+          Enter your qualification, age & category — we'll show you 
+          <span class="typing-text" id="typing-text"></span>
+        </p>
+      </div>
+
+      <div class="stats-row">
+        <div class="stat-item">
+          <div class="stat-number">20+</div>
+          <div class="stat-label">Government Jobs</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number">6</div>
+          <div class="stat-label">Qualification Levels</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number">50+</div>
+          <div class="stat-label">Study Resources</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number">24/7</div>
+          <div class="stat-label">AI Chat Support</div>
+        </div>
+      </div>
+
+      <!-- Filter Form -->
+      <div class="filter-section" id="filter-section">
+        <div class="filter-title">🎯 Smart Job Finder</div>
+        <div class="filter-grid">
+          <div class="filter-group">
+            <label class="filter-label" for="f-qualification">Qualification</label>
+            <select class="filter-select" id="f-qualification" onchange="onQualificationChange()">
+              <option value="">— Select —</option>
+            </select>
+          </div>
+          <div class="filter-group" id="stream-group" style="display:none">
+            <label class="filter-label" for="f-stream">Stream</label>
+            <select class="filter-select" id="f-stream">
+              <option value="">— Select —</option>
+            </select>
+          </div>
+          <div class="filter-group">
+            <label class="filter-label" for="f-age">Age</label>
+            <input class="filter-input" id="f-age" type="number" min="14" max="45" placeholder="Enter your age">
+          </div>
+          <div class="filter-group">
+            <label class="filter-label" for="f-category">Category</label>
+            <select class="filter-select" id="f-category">
+              <option value="">— Select —</option>
+            </select>
+          </div>
+          <div class="filter-group">
+            <label class="filter-label" for="f-gender">Gender</label>
+            <select class="filter-select" id="f-gender">
+              <option value="">— Select —</option>
+            </select>
+          </div>
+          <div class="filter-group full-width">
+            <button class="btn-primary" id="btn-find" onclick="findJobs()">
+              🔍 Find Eligible Jobs
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Trending Jobs -->
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">🔥 Trending Jobs</h2>
+          <span class="section-count" id="active-count"></span>
+        </div>
+        <div class="jobs-grid" id="trending-grid"></div>
+      </div>
+    </section>
+
+    <!-- ===== RESULTS PAGE ===== -->
+    <section class="page" id="page-results">
+      <div class="container">
+        <!-- Filter Summary -->
+        <div class="filter-summary" id="filter-summary"></div>
+
+        <!-- Confidence Legend -->
+        <div style="display:flex;gap:1rem;margin-bottom:1.5rem;flex-wrap:wrap">
+          <span class="confidence-badge confidence-high">🟢 Eligible</span>
+          <span class="confidence-badge confidence-possible">🟡 Possible</span>
+          <span class="confidence-badge confidence-low">🔴 Not Eligible</span>
+        </div>
+
+        <!-- Eligible Jobs -->
+        <div class="section-header">
+          <h2 class="section-title">✅ Eligible Government Jobs</h2>
+          <span class="section-count" id="results-count"></span>
+        </div>
+        <div class="jobs-grid" id="results-grid"></div>
+
+        <!-- Roadmap -->
+        <div class="roadmap-section" id="roadmap-section">
+          <div class="section-header" style="margin-top:2.5rem">
+            <h2 class="section-title">🗺️ Your Career Roadmap</h2>
+          </div>
+          <div class="roadmap-timeline" id="roadmap-timeline"></div>
+        </div>
+
+        <!-- Next Step -->
+        <div class="next-step-card" id="next-step-card">
+          <h3>💡 What Should You Do Next?</h3>
+          <p class="next-step-text" id="next-step-text"></p>
+          <div class="next-step-highlight" id="next-step-highlight"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== JOB DETAIL PAGE ===== -->
+    <section class="page" id="page-detail">
+      <div class="container">
+        <div class="detail-back" onclick="goBackFromDetail()">← Back to Results</div>
+        <div class="detail-card" id="detail-card"></div>
+      </div>
+    </section>
+
+    <!-- ===== STUDY MATERIALS PAGE ===== -->
+    <section class="page" id="page-study">
+      <div class="container">
+        <div class="hero" style="padding:2rem 0 1rem">
+          <h1 style="font-size:2rem">📚 Study Materials & Resources</h1>
+          <p class="hero-subtitle" style="margin-bottom:1.5rem">Everything you need to crack government exams</p>
+        </div>
+
+        <div class="materials-grid" id="materials-grid"></div>
+
+        <div style="margin-top:3rem">
+          <div class="section-header">
+            <h2 class="section-title">🌐 Useful Platforms</h2>
+          </div>
+          <div class="platforms-grid" id="platforms-grid"></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Chatbot -->
+  <button class="chatbot-toggle" id="chatbot-toggle" onclick="toggleChat()" title="AI Job Assistant">🤖</button>
+
+  <div class="chatbot-window" id="chatbot-window">
+    <div class="chat-header">
+      <div class="chat-header-title">
+        🤖 Job Assistant <span class="chat-online"></span>
+      </div>
+      <button class="chat-close" onclick="toggleChat()">✕</button>
+    </div>
+    <div class="chat-messages" id="chat-messages"></div>
+    <div class="chat-input-area">
+      <input class="chat-input" id="chat-input" placeholder="Ask about jobs, exams, preparation..."
+             onkeydown="if(event.key==='Enter')sendChat()">
+      <button class="chat-send" onclick="sendChat()">➤</button>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="data2.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
